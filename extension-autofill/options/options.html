@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Autofill Profile</title>
+  <style>
+    :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 18px; }
+    fieldset { border: 1px solid #8883; border-radius: 8px; margin-bottom: 14px; padding: 10px 14px; }
+    legend { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; }
+    label { display: block; font-size: 12px; margin: 8px 0 3px; }
+    input[type="text"], input[type="email"], input[type="url"] {
+      width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #8886; font: inherit;
+      background: transparent; color: inherit;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .checkbox-row { display: flex; align-items: center; gap: 6px; margin: 8px 0; }
+    .checkbox-row input { width: auto; }
+    button { padding: 8px 16px; border-radius: 6px; border: none; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+    button.secondary { background: transparent; color: #2563eb; border: 1px solid #2563eb88; padding: 5px 10px; font-size: 13px; }
+    #status { margin-left: 10px; font-size: 12px; color: #16a34a; }
+    .hint { font-size: 12px; color: #888; margin: 4px 0 10px; }
+    .ca-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+    .ca-row .ca-fields { flex: 1; }
+    .ca-row textarea { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #8886; font: inherit; background: transparent; color: inherit; resize: vertical; }
+    .ca-row .ca-q { min-height: 34px; margin-bottom: 4px; }
+    .ca-row .ca-a { min-height: 34px; }
+    .ca-row .ca-remove { background: transparent; color: #dc2626; border: 1px solid #dc262688; padding: 4px 8px; font-size: 12px; align-self: center; }
+  </style>
+</head>
+<body>
+  <h1>Autofill Profile</h1>
+  <p>This data backs the extension's deterministic field mapper. Edit anything and click Save.</p>
+
+  <fieldset>
+    <legend>Backend</legend>
+    <label for="backendBaseUrl">Backend URL</label>
+    <input id="backendBaseUrl" type="text" placeholder="http://localhost:8000" />
+  </fieldset>
+
+  <form id="profileForm">
+    <fieldset>
+      <legend>Identity</legend>
+      <div class="row">
+        <div><label>First name</label><input id="i_first_name" type="text" /></div>
+        <div><label>Last name</label><input id="i_last_name" type="text" /></div>
+      </div>
+      <label>Full name</label><input id="i_full_name" type="text" />
+      <div class="row">
+        <div><label>Email</label><input id="i_email" type="email" /></div>
+        <div><label>Phone</label><input id="i_phone" type="text" /></div>
+      </div>
+      <div class="row">
+        <div><label>City</label><input id="i_city" type="text" /></div>
+        <div><label>State</label><input id="i_state" type="text" /></div>
+        <div><label>Postal code</label><input id="i_postal_code" type="text" /></div>
+      </div>
+      <label>Country</label><input id="i_country" type="text" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Links</legend>
+      <label>LinkedIn</label><input id="l_linkedin" type="url" />
+      <label>GitHub</label><input id="l_github" type="url" />
+      <label>Portfolio</label><input id="l_portfolio" type="url" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Education (most recent)</legend>
+      <label>School</label><input id="e_school" type="text" />
+      <div class="row">
+        <div><label>Degree</label><input id="e_degree" type="text" /></div>
+        <div><label>Field of study</label><input id="e_field_of_study" type="text" /></div>
+        <div><label>End date</label><input id="e_end_date" type="text" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Work History (most recent)</legend>
+      <div class="row">
+        <div><label>Company</label><input id="wh_company" type="text" /></div>
+        <div><label>Title</label><input id="wh_title" type="text" /></div>
+      </div>
+      <label>Location</label><input id="wh_location" type="text" />
+      <div class="row">
+        <div><label>Start date</label><input id="wh_start_date" type="text" /></div>
+        <div><label>End date</label><input id="wh_end_date" type="text" /></div>
+      </div>
+      <div class="checkbox-row"><input id="wh_is_current" type="checkbox" /><label for="wh_is_current">This is my current role</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Work Authorization</legend>
+      <div class="checkbox-row"><input id="w_authorized_us" type="checkbox" /><label for="w_authorized_us">Authorized to work in the US</label></div>
+      <div class="checkbox-row"><input id="w_requires_sponsorship" type="checkbox" /><label for="w_requires_sponsorship">Requires visa sponsorship</label></div>
+      <div class="checkbox-row"><input id="w_us_citizen_or_pr" type="checkbox" /><label for="w_us_citizen_or_pr">US citizen or permanent resident</label></div>
+      <label>Visa status</label><input id="w_visa_status" type="text" />
+      <label>Sponsorship detail</label><input id="w_sponsorship_detail" type="text" />
+    </fieldset>
+
+    <fieldset>
+      <legend>EEO (optional)</legend>
+      <div class="row">
+        <div><label>Gender</label><input id="q_gender" type="text" /></div>
+        <div><label>Race / ethnicity</label><input id="q_race_ethnicity" type="text" /></div>
+      </div>
+      <div class="row">
+        <div><label>Veteran status</label><input id="q_veteran_status" type="text" /></div>
+        <div><label>Disability status</label><input id="q_disability_status" type="text" /></div>
+      </div>
+      <div class="checkbox-row"><input id="q_hispanic_or_latino" type="checkbox" /><label for="q_hispanic_or_latino">Hispanic or Latino</label></div>
+      <div class="checkbox-row"><input id="q_decline_to_answer" type="checkbox" /><label for="q_decline_to_answer">Decline to answer EEO questions when possible</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Logistics</legend>
+      <label>Salary expectation</label><input id="s_salary_expectation" type="text" />
+      <label>Notice period</label><input id="s_notice_period" type="text" />
+      <label>How did you hear about us</label><input id="s_how_heard" type="text" />
+      <div class="checkbox-row"><input id="s_willing_to_relocate" type="checkbox" /><label for="s_willing_to_relocate">Willing to relocate</label></div>
+      <div class="checkbox-row"><input id="s_open_to_remote" type="checkbox" /><label for="s_open_to_remote">Open to remote</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Others (custom answers)</legend>
+      <p class="hint">Constant answers to questions that don't fit the sections above. On an application, a field whose label matches one of these fills automatically. These are also what "Save to Profile" in the side panel adds.</p>
+      <div id="customAnswersList"></div>
+      <button type="button" id="addCustomAnswerBtn" class="secondary">+ Add answer</button>
+    </fieldset>
+
+    <button type="submit">Save</button>
+    <span id="status"></span>
+  </form>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

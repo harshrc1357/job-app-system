@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Job Application Autofill</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="panel-header">
+    <h1>Job Assistant</h1>
+    <button id="rescanBtn" title="Rescan this page">Rescan</button>
+    <button id="optionsBtn" title="Edit profile">Profile</button>
+  </header>
+
+  <section id="sessionsStrip" class="sessions-strip" aria-label="Active tab sessions"></section>
+
+  <section id="captureSection" class="section">
+    <h2>Capture</h2>
+    <div id="captureCard" class="capture-card">
+      <p class="muted">Capture this page into your job tracker.</p>
+    </div>
+    <button id="captureBtn" class="primary">Capture this job</button>
+  </section>
+
+  <section id="statusSection" class="section">
+    <div class="status-row">
+      <span id="atsBadge" class="badge">generic</span>
+      <span id="statusText" class="status-text">idle</span>
+    </div>
+    <div class="progress-row">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <div class="autofill-controls">
+      <button id="autofillStartBtn" class="primary" disabled>Start Autofill</button>
+      <button id="autofillStopBtn" class="hidden">Stop Autofill</button>
+    </div>
+    <p id="autofillHint" class="muted"></p>
+    <button id="clickNextBtn" class="hidden">Fill &amp; Advance (Workday)</button>
+  </section>
+
+  <section id="matchSection" class="section">
+    <h2>Resume Match</h2>
+    <div id="matchCard" class="match-card">
+      <p class="muted">No match yet — scanning…</p>
+    </div>
+    <button id="tailorBtn" class="hidden">Tailor Resume</button>
+    <p id="tailorResumeStatus" class="muted"></p>
+    <button id="tailorCoverLetterBtn" class="hidden">Tailor Cover Letter</button>
+    <p id="tailorCoverLetterStatus" class="muted"></p>
+    <button id="refreshMatchBtn" class="hidden">Refresh match</button>
+    <button id="overridePickerBtn">Choose a different resume…</button>
+    <div id="overridePicker" class="override-picker hidden">
+      <input id="overrideSearch" type="text" placeholder="Search company or role…" />
+      <ul id="overrideList" class="override-list"></ul>
+    </div>
+  </section>
+
+  <section id="questionsSection" class="section">
+    <h2>Needs Your Input</h2>
+    <ul id="questionsList" class="questions-list"></ul>
+    <p id="noQuestions" class="muted">No open questions right now.</p>
+  </section>
+
+  <section id="qaKbSection" class="section">
+    <h2>Add to Profile</h2>
+    <p class="muted">Save a constant answer to your profile so this question auto-fills next time (matched locally by its wording). Manage saved answers under Profile → Others.</p>
+    <textarea id="qaQuestion" placeholder="Question / field label (e.g. Are you at least 18 years old?)"></textarea>
+    <textarea id="qaAnswer" placeholder="Answer (e.g. Yes)"></textarea>
+    <button id="qaAddBtn">Save to profile</button>
+    <span id="qaKbStatus" class="muted"></span>
+  </section>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

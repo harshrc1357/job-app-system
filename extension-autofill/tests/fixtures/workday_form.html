@@ -1,0 +1,59 @@
+<div data-automation-id="jobPostingHeader"></div>
+<div data-automation-id="Application">
+  <div id="mainContent">
+    <div data-automation-id="formField-legalName">
+      <label for="wd_first_name">Legal First Name</label>
+      <input type="text" id="wd_first_name" data-automation-id="legalNameSection_firstName" name="firstName" />
+    </div>
+    <div data-automation-id="formField-legalName">
+      <label for="wd_last_name">Legal Last Name</label>
+      <input type="text" id="wd_last_name" data-automation-id="legalNameSection_lastName" name="lastName" />
+    </div>
+    <div>
+      <label for="wd_email">Email Address</label>
+      <input type="email" id="wd_email" data-automation-id="email" name="email" />
+    </div>
+    <div>
+      <label for="wd_phone">Phone Number</label>
+      <input type="tel" id="wd_phone" data-automation-id="phone-number" name="phone" />
+    </div>
+
+    <div>
+      <label for="wd_country">Country</label>
+      <select id="wd_country" data-automation-id="countryDropdown" name="country">
+        <option value="">Select One</option>
+        <option value="US">United States of America</option>
+        <option value="CA">Canada</option>
+      </select>
+    </div>
+    <div>
+      <label for="wd_state">State</label>
+      <select id="wd_state" data-automation-id="addressSection_countryRegion" name="state">
+        <option value="">Select One</option>
+        <option value="TX">Texas</option>
+        <option value="CA">California</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Are you legally eligible to work in this country?</legend>
+      <label><input type="radio" name="workEligible" value="yes" id="wd_wa_yes" />Yes</label>
+      <label><input type="radio" name="workEligible" value="no" id="wd_wa_no" />No</label>
+    </fieldset>
+
+    <div>
+      <label><input type="checkbox" id="wd_agree" name="termsAgree" />I have read and agree to the Privacy Policy.</label>
+    </div>
+
+    <div data-automation-id="workExperienceSection">
+      <button type="button" data-automation-id="add-button">Add Another Work Experience</button>
+    </div>
+    <div data-automation-id="educationSection">
+      <button type="button" data-automation-id="add-button">Add Education</button>
+    </div>
+
+    <div class="page-navigation">
+      <button type="button" data-automation-id="bottom-navigation-next-button">Next</button>
+    </div>
+  </div>
+</div>

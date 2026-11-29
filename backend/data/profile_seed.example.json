@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "first_name": "Jordan",
+    "last_name": "Rivera",
+    "full_name": "Jordan Rivera",
+    "preferred_name": "",
+    "email": "jordan.rivera@example.com",
+    "phone": "+1 (555) 123-4567",
+    "address_line1": "",
+    "city": "Austin",
+    "state": "Texas",
+    "postal_code": "",
+    "country": "United States"
+  },
+  "work_history": [],
+  "education": [
+    {
+      "school": "Example State University",
+      "degree": "Master of Science",
+      "field_of_study": "Data Science",
+      "start_date": "",
+      "end_date": "2025",
+      "gpa": ""
+    }
+  ],
+  "work_authorization": {
+    "authorized_us": true,
+    "requires_sponsorship": false,
+    "visa_status": "U.S. Citizen",
+    "us_citizen_or_pr": true,
+    "sponsorship_detail": ""
+  },
+  "eeo": {
+    "gender": "Prefer not to say",
+    "race_ethnicity": "Prefer not to say",
+    "hispanic_or_latino": false,
+    "veteran_status": "No",
+    "disability_status": "No",
+    "decline_to_answer": false
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/example-profile/",
+    "github": "https://github.com/example-user",
+    "portfolio": "",
+    "other": []
+  },
+  "salary_expectation": "Open to discussion based on role and total compensation",
+  "notice_period": "2-3 weeks from offer acceptance",
+  "how_heard": "Career website",
+  "willing_to_relocate": true,
+  "open_to_remote": true,
+  "custom_answers": []
+}

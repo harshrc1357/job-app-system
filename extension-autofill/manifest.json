@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Assistant",
+  "version": "2.0.0",
+  "description": "Capture job postings into your tracker and autofill applications across ATS platforms (Greenhouse, Lever, Ashby, Workday, generic) using a tailored-resume-aware backend.",
+  "permissions": ["storage", "sidePanel", "tabs", "scripting", "history"],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/dom_utils.js",
+        "lib/portal_detector.js",
+        "lib/field_extractor.js",
+        "lib/field_mapper.js",
+        "lib/fill_engine.js",
+        "ats/greenhouse.js",
+        "ats/lever.js",
+        "ats/ashby.js",
+        "ats/workday.js",
+        "ats/generic.js",
+        "content/content_script.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Job Application Autofill"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

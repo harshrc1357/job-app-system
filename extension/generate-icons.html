@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Capture — Icon Generator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: #0a0a1a;
+      color: #e8e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 20px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e8e8f0, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.sub {
+      color: #6b6b8a;
+      font-size: 14px;
+      margin-top: -28px;
+      text-align: center;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .icons {
+      display: flex;
+      gap: 48px;
+      align-items: end;
+    }
+    .icon-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    canvas {
+      border-radius: 12px;
+      image-rendering: pixelated;
+    }
+    .label {
+      font-size: 13px;
+      color: #6b6b8a;
+      font-weight: 500;
+    }
+    a.download {
+      display: inline-block;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    a.download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+    .instructions {
+      max-width: 520px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #9898b0;
+    }
+    .instructions strong { color: #e8e8f0; }
+    .instructions code {
+      background: rgba(124, 58, 237, 0.15);
+      color: #a855f7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Job Capture — Icon Generator</h1>
+  <p class="sub">
+    Click each download button to save the icon PNG, then place them in
+    the <code>icons/</code> folder next to your manifest.
+  </p>
+
+  <div class="icons">
+    <div class="icon-group">
+      <canvas id="c16" width="16" height="16"></canvas>
+      <span class="label">16 × 16</span>
+      <a class="download" id="dl16" download="icon16.png">Download</a>
+    </div>
+    <div class="icon-group">
+      <canvas id="c48" width="48" height="48" style="width:96px;height:96px;"></canvas>
+      <span class="label">48 × 48</span>
+      <a class="download" id="dl48" download="icon48.png">Download</a>
+    </div>
+    <div class="icon-group">
+      <canvas id="c128" width="128" height="128" style="width:128px;height:128px;"></canvas>
+      <span class="label">128 × 128</span>
+      <a class="download" id="dl128" download="icon128.png">Download</a>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Steps:</strong><br>
+    1. Click each <strong>Download</strong> button above.<br>
+    2. Save the files as <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code>.<br>
+    3. Move them into <code>extension/icons/</code>.<br>
+    4. Reload the extension in <code>chrome://extensions</code>.
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const s = canvas.width;
+      const ctx = canvas.getContext('2d');
+
+      // Background — rounded rect with dark fill
+      const r = s * 0.18;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(s - r, 0);
+      ctx.quadraticCurveTo(s, 0, s, r);
+      ctx.lineTo(s, s - r);
+      ctx.quadraticCurveTo(s, s, s - r, s);
+      ctx.lineTo(r, s);
+      ctx.quadraticCurveTo(0, s, 0, s - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+
+      const bg = ctx.createLinearGradient(0, 0, s, s);
+      bg.addColorStop(0, '#1a0a2e');
+      bg.addColorStop(1, '#0d0d1f');
+      ctx.fillStyle = bg;
+      ctx.fill();
+
+      // Target / crosshair
+      const cx = s / 2;
+      const cy = s / 2;
+      const lineW = Math.max(1, s * 0.06);
+
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, '#7c3aed');
+      grad.addColorStop(1, '#a855f7');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineW;
+      ctx.lineCap = 'round';
+
+      // Outer ring
+      const outerR = s * 0.32;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Inner ring
+      const innerR = s * 0.16;
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Center dot
+      ctx.fillStyle = '#a855f7';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crosshair lines
+      const gap = s * 0.38;
+      const ext = s * 0.46;
+
+      ctx.beginPath();
+      // Top
+      ctx.moveTo(cx, cy - gap);
+      ctx.lineTo(cx, cy - ext);
+      // Bottom
+      ctx.moveTo(cx, cy + gap);
+      ctx.lineTo(cx, cy + ext);
+      // Left
+      ctx.moveTo(cx - gap, cy);
+      ctx.lineTo(cx - ext, cy);
+      // Right
+      ctx.moveTo(cx + gap, cy);
+      ctx.lineTo(cx + ext, cy);
+      ctx.stroke();
+    }
+
+    // Draw all sizes
+    ['c16', 'c48', 'c128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+
+    // Wire up download links
+    ['16', '48', '128'].forEach(size => {
+      const canvas = document.getElementById('c' + size);
+      const link = document.getElementById('dl' + size);
+      link.href = canvas.toDataURL('image/png');
+    });
+  </script>
+
+</body>
+</html>

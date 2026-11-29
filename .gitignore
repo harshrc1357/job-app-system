@@ -1,0 +1,66 @@
+# Environment Variables
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Databases
+*.db
+*.sqlite3
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI / Agents
+.claude/
+.agent/
+.agents/
+
+# Others
+frontend-old/
+*.pdf
+*.docx
+
+# Private candidate data — real resume content and personal profile.
+# Keep these local only; tracked files (profile_seed.example.json,
+# workexperience.md) ship placeholder data instead. See profile_store.py
+# and tailoring.py for how the local files take priority when present.
+data/*.tex
+data/workexperience.local.md
+backend/data/profile_seed.local.json

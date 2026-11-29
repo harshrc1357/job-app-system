@@ -1,0 +1,60 @@
+<div id="application_form">
+  <div id="application-form">
+    <div class="field">
+      <label for="first_name">First Name</label>
+      <input type="text" id="first_name" name="job_application[first_name]" required />
+    </div>
+    <div class="field">
+      <label for="last_name">Last Name</label>
+      <input type="text" id="last_name" name="job_application[last_name]" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="job_application[email]" required />
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="job_application[phone]" />
+    </div>
+
+    <div class="field">
+      <label for="resume">Resume/CV</label>
+      <input type="file" id="resume" name="resume" />
+    </div>
+    <div class="field">
+      <label for="cover_letter">Cover Letter</label>
+      <input type="file" id="cover_letter" name="cover_letter" />
+    </div>
+
+    <div class="field">
+      <label for="school">School</label>
+      <input role="combobox" aria-label="School" id="school" name="education[school]" autocomplete="off" />
+      <ul id="school-listbox" role="listbox"></ul>
+    </div>
+
+    <div class="field">
+      <label for="how_heard">How did you hear about this job?</label>
+      <select id="how_heard" name="job_application[how_heard]">
+        <option value="">Please select</option>
+        <option value="job_board">Job Board</option>
+        <option value="referral">Referral</option>
+        <option value="career_website">Career website</option>
+      </select>
+    </div>
+
+    <fieldset class="field">
+      <legend>Are you legally authorized to work in the United States?</legend>
+      <label><input type="radio" name="job_application[work_authorized]" value="yes" id="wa_yes" />Yes</label>
+      <label><input type="radio" name="job_application[work_authorized]" value="no" id="wa_no" />No</label>
+    </fieldset>
+
+    <div class="field">
+      <label><input type="checkbox" id="voluntary_disclosure" name="voluntary_disclosure" />I want to voluntarily self-identify.</label>
+    </div>
+
+    <div class="field">
+      <label for="why_us">Why do you want to work here?</label>
+      <textarea id="why_us" name="job_application[why_us]"></textarea>
+    </div>
+  </div>
+</div>

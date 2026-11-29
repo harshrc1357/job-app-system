@@ -1,0 +1,166 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1a1a1a;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --success: #16a34a;
+  --warn: #d97706;
+  --card-bg: #f9fafb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #f2f2f2;
+    --bg: #16181d;
+    --muted: #9aa1ac;
+    --border: #2a2d34;
+    --accent: #3b82f6;
+    --accent-fg: #0b0d10;
+    --card-bg: #1d2027;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--bg);
+  padding: 12px;
+}
+
+h1 { font-size: 15px; margin: 0; flex: 1; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 8px; }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+button {
+  font: inherit;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+
+.sessions-strip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.session-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  cursor: pointer;
+  background: var(--card-bg);
+}
+.session-chip.active { border-color: var(--accent); color: var(--accent); }
+
+.section {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--card-bg);
+}
+
+.status-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--border);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+.status-text { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+
+.progress-row { display: flex; align-items: center; gap: 8px; }
+.progress-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--success); transition: width 0.3s ease; }
+
+.capture-card { margin-bottom: 8px; }
+.capture-card .company { font-weight: 600; }
+.capture-card .confidence { font-size: 11px; color: var(--muted); }
+
+.autofill-controls { display: flex; gap: 6px; }
+#autofillStartBtn, #autofillStopBtn { flex: 1; }
+#autofillStartBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+#autofillStopBtn { border-color: var(--warn); color: var(--warn); }
+#autofillHint { font-size: 11px; margin: 2px 0 0; }
+
+#qaKbSection textarea {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 6px;
+  font: inherit;
+  resize: vertical;
+  margin-bottom: 6px;
+}
+#qaQuestion { min-height: 40px; }
+#qaAnswer { min-height: 60px; }
+#qaKbStatus { margin-left: 8px; }
+
+.match-card { margin-bottom: 8px; }
+.match-card .company { font-weight: 600; }
+.match-card .confidence { font-size: 11px; color: var(--muted); }
+
+.override-picker { margin-top: 8px; }
+.override-picker input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+.override-list { list-style: none; margin: 0; padding: 0; max-height: 160px; overflow-y: auto; }
+.override-list li {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.override-list li:hover { background: var(--border); }
+
+.questions-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.question-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--bg);
+}
+.question-card .q-text { font-weight: 500; margin-bottom: 6px; }
+.question-card textarea {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--fg);
+  padding: 6px;
+  font: inherit;
+  resize: vertical;
+}
+.question-card .q-actions { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }

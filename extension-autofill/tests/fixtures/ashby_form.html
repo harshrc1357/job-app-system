@@ -1,0 +1,57 @@
+<div data-testid="application-form">
+  <div data-testid="job-posting">
+    <div>
+      <label for="ashby_first_name">First Name</label>
+      <input type="text" id="ashby_first_name" name="firstName" />
+    </div>
+    <div>
+      <label for="ashby_last_name">Last Name</label>
+      <input type="text" id="ashby_last_name" name="lastName" />
+    </div>
+    <div>
+      <label for="ashby_email">Email</label>
+      <input type="email" id="ashby_email" name="email" />
+    </div>
+
+    <div data-testid="resume-upload">
+      <label for="ashby_resume">Resume</label>
+      <input type="file" id="ashby_resume" />
+    </div>
+    <div data-testid="cover-letter-upload">
+      <label for="ashby_cover_letter">Cover Letter (optional)</label>
+      <input type="file" id="ashby_cover_letter" />
+    </div>
+
+    <div>
+      <label for="ashby_location">Current Location</label>
+      <input role="combobox" aria-label="Current Location" id="ashby_location" autocomplete="off" />
+    </div>
+
+    <div>
+      <label for="ashby_gender">Gender</label>
+      <select id="ashby_gender" name="gender">
+        <option value="">Select</option>
+        <option value="M">Man</option>
+        <option value="W">Woman</option>
+        <option value="X">Prefer to self-describe</option>
+        <option value="N">Prefer not to say</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Are you a veteran?</legend>
+      <label><input type="radio" name="veteran_status" value="yes" id="vet_yes" />Yes</label>
+      <label><input type="radio" name="veteran_status" value="no" id="vet_no" />No</label>
+      <label><input type="radio" name="veteran_status" value="decline" id="vet_decline" />I don't wish to answer</label>
+    </fieldset>
+
+    <div>
+      <label><input type="checkbox" name="terms" id="ashby_terms" />I agree to the terms of service.</label>
+    </div>
+
+    <div>
+      <label for="ashby_pitch">Why are you interested in this role?</label>
+      <textarea id="ashby_pitch" name="pitch"></textarea>
+    </div>
+  </div>
+</div>

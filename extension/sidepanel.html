@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Capture</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="header-icon">🎯</span>
+        <h1 class="header-title">Job Capture</h1>
+      </div>
+      <div class="status-indicator">
+        <span id="status-dot" class="status-dot"></span>
+      </div>
+    </header>
+
+    <!-- Current URL -->
+    <div class="url-bar">
+      <svg class="url-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      <span id="url-display" class="url-text">Loading…</span>
+    </div>
+
+    <!-- Capture Button (progress bar for the sync phases only) -->
+    <button id="capture-btn" class="capture-btn">
+      <div id="btn-fill" class="btn-fill"></div>
+      <span class="btn-icon">✨</span>
+      <span class="btn-text">Capture This Job</span>
+    </button>
+
+    <!-- Per-capture cards (one per job, stacked newest on top) -->
+    <div id="captures-list" class="captures-list"></div>
+
+    <!-- Pre-POST error (network / scripting failures only) -->
+    <div id="error-area" class="state-card error-card" style="display:none;">
+      <div class="error-header">
+        <svg class="error-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <span class="error-title">Capture Failed</span>
+      </div>
+      <p id="error-message" class="error-message">Unknown error</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="footer-text" class="footer-text">Job App Tracker · v1.1</span>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
